@@ -9,10 +9,11 @@
 .content {
     width: 100%;
     background-color: #fff;
+    max-height: 800px;
     border-radius: .5rem;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: auto;
 }
 
 .left {
@@ -22,6 +23,7 @@
     height: 100vh;
     width: 75%;
     max-width: 300px;
+    min-width: 200px;
     background-color: #fff;
     padding: 1.5rem 0;
     display: flex;
@@ -33,6 +35,14 @@
     border-radius: 0 .5rem .5rem 0;
 }
 
+.topLeft{
+    width: 100%;
+    align-items: center;
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
 .open {
     transform: translateX(0);
 }
@@ -40,22 +50,23 @@
 .right {
     width: 100%;
     padding: 1.5rem;
+    height: fit-content;
 }
 
 .imageContainer {
     position: relative;
-    width: 70%;
+    width: 85%;
     aspect-ratio: 2/.5;
-    margin-bottom: auto;
+    margin: auto;
 }
 
 .navGroup {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     padding: 1.5rem 1rem;
-    gap: .5rem;
+    gap: .4rem;
 }
 
 .navGroup button {
@@ -65,8 +76,8 @@
     gap: .5rem;
     font-size: 12px;
     padding: .6rem .75rem;
-    border-radius: .4rem;
-    font-weight: 400;
+    border-radius: .2rem;
+    font-weight: 500;
     transition: .4s;
     cursor: pointer;
 }
@@ -186,7 +197,7 @@
     }
 
     .left {
-        position: relative;
+        position: sticky;
         transform: translateX(0);
         height: auto;
         width: 25%;

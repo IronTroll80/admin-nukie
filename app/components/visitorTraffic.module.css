@@ -1,0 +1,44 @@
+.container{
+    border: 1px solid #D4D5D8;
+    border-radius: .5rem;
+    width: 100%;
+    padding: 1rem;
+}
+
+.top{
+    display: flex;
+    justify-content: space-between;
+}
+
+.top h4{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+.top select{
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    padding: .5rem 1rem;
+    background-color: #F1F1F2;
+    border: 1px solid #D4D5D8;
+    border-radius: .5rem;
+    gap: .5rem;
+    cursor: pointer;
+}
+
+.chart{
+    max-height: 600px;
+    padding: 2rem 0rem;
+}
+
+.chartSummary h4{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.chartSummary p{
+    font-size: 14px;
+    color: #71717A;
+}

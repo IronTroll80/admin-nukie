@@ -3,15 +3,16 @@
 import { useState, useRef } from 'react'
 import Image from 'next/image'
 import styles from './dashboard.module.css'
-import VisitorFeed from './visitorFeed'
-import { FaCaretRight, FaChevronRight } from 'react-icons/fa6'
-import LogEntry from './logEntry'
-import LogExit from './logExit'
-import RecentLogs from './recentLogs'
-import ReportIncident from './reportIncident'
-import Watchlist from './watchlist'
-import VerifyEntry from './verifyEntry'
 import Header from './header'
+import DashboardInfoCards from './dashboardInfoCards'
+import Households from './houseHolds'
+import Settings from './settings'
+import Community from './community'
+import CreateAnnouncement from './createAnnouncement'
+import BillsDues from './billsDues'
+import VisitorActivity from './visitorActivity'
+import Guards from './guards'
+import Incidents from './incidents'
 
 export default function Dashboard() {
 
@@ -49,15 +50,18 @@ export default function Dashboard() {
     }
 
     const navItems1 = [
-        { id: 'item1', label: 'Visitor Feed', image: '/calendar.svg' },
-        { id: 'item2', label: 'Manually Verify Entry', image: '/door.svg'  },
-        { id: 'item3', label: 'Manually Verify Exit', image: '/door2.svg' }
+        { id: 'item1', label: 'Dashboard', image: '/dashboard.svg' },
+        { id: 'item2', label: 'Households', image: '/household.svg'  },
+        { id: 'item3', label: 'Guards', image: '/guards.svg' },
+        { id: 'item4', label: 'Visitor Activity', image: '/door2.svg' },
+        { id: 'item5', label: 'Bills & Dues', image: '/bills.svg' },
+        { id: 'item6', label: 'Incidents', image: '/incidents.svg' },
+        { id: 'item7', label: 'Community', image: '/community.svg' },
     ]
 
     const navItems2 = [
-        { id: 'item4', label: 'Recent Logs' , image: '/clock.svg'},
-        { id: 'item5', label: 'Report Incident'  , image: '/telephone.svg'},
-        { id: 'item6', label: 'Watchlist Alert', image: '/alert.svg' }
+        { id: 'item8', label: 'Settings' , image: '/settings.svg'},
+        { id: 'item9', label: 'Log Out' , image: '/logout.svg'},
     ]
 
     console.log(active)
@@ -69,44 +73,34 @@ export default function Dashboard() {
              onTouchEnd={handleTouchEnd}
         >
             <div className={styles.content}>
-                {/* <button 
-                    className={styles.menuBtn}
-                    onClick={() => setIsOpen(true)}
-                >
-                    ☰
-                </button> */}
                 {isOpen && (
                     <div 
                         className={styles.overlay}
                         onClick={() => setIsOpen(false)}
                     />
                 )}
-                {/* {!isOpen && (
-                    <div className={styles.dragArrow} onClick={()=>{setIsOpen(true)}}>
-                        <span><FaChevronRight/></span>
-                    </div>
-                )} */}
                 <div className={`${styles.left} ${isOpen ? styles.open : ''}`}>
+                    <div className= {styles.topLeft}>
+                        <div className={styles.imageContainer}>
+                            <Image src={'/logo.jpg'} alt='Logo' fill />
+                        </div>
 
-                    <div className={styles.imageContainer}>
-                        <Image src={'/logo.jpg'} alt='Logo' fill />
-                    </div>
-
-                    <div className={styles.navGroup}>
-                        {navItems1.map(item => (
-                            <button
-                                key={item.id}
-                                onClick={() => {
-                                    setActive(item.id)
-                                    setIsOpen(false)
-                                }}
-                                className={active === item.id ? styles.active : ''}
-                            >
-                                <Image src={item.image} alt='icon' width={20} height={20} />
-                                {item.label}
-                            </button>
-                        ))}
-                    </div>
+                        <div className={styles.navGroup}>
+                            {navItems1.map(item => (
+                                <button
+                                    key={item.id}
+                                    onClick={() => {
+                                        setActive(item.id)
+                                        setIsOpen(false)
+                                    }}
+                                    className={active === item.id ? styles.active : ''}
+                                >
+                                    <Image src={item.image} alt='icon' width={20} height={20} />
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+                    
 
                     <hr />
 
@@ -125,22 +119,8 @@ export default function Dashboard() {
                             </button>
                         ))}
                     </div>
-
-                    <hr />
-
-                    <div className={styles.navGroup}>
-                        <button
-                            onClick={() => {
-                                setActive('logout')
-                                setIsOpen(false)
-                            }}
-                            className={active === 'logout' ? styles.active : ''}
-                        >
-                            <Image src={'/door.svg'} alt='icon' width={20} height={20} />
-                            Log out
-                        </button>
-                    </div>
-
+                </div>
+                    
                     <div className={styles.gateInfo}>
                         <p className={styles.gateTitle}>Gate 1</p>
                         <p className={styles.time}>16:00</p>
@@ -151,13 +131,15 @@ export default function Dashboard() {
 
                 <div className={styles.right}>
                     <Header setIsOpen={setIsOpen}/>
-                    {active === 'item1' && <VisitorFeed setActive={setActive} />}
-                    {active === 'item2' && <LogEntry/>}
-                    {active === 'item3' && <LogExit/>}
-                    {active === 'item4' && <RecentLogs/>}
-                    {active === 'item5' && <ReportIncident/>}
-                    {active === 'item6' && <Watchlist/>}
-                    {active === 'item8' && <VerifyEntry/>}
+                    {active === 'item1' && <DashboardInfoCards setActive={setActive} />}
+                    {active === 'item2' && <Households/>}
+                    {active === 'item3' && <Guards/>}
+                    {active === 'item4' && <VisitorActivity/>}
+                    {active === 'item5' && <BillsDues/>}
+                    {active === 'item6' && <Incidents/>}
+                    {active === 'item7' && <Community setActive={setActive} />}
+                    {active === 'item8' && <Settings/>} 
+                    {active === 'item10' && <CreateAnnouncement/>} 
                 </div>
 
             </div>

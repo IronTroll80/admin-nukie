@@ -23,6 +23,7 @@ export default function Login (){
                     <input type="password" placeholder="************" className={styles.input} required/>
                     {/* <p className={styles.error}>Wrong Password Eje Mi</p> */}
                     <Link href = './dashboard'><button type="submit" className={styles.button}>Log in</button></Link>
+                    <p className= {styles.forgotPassword}>Forgot Password?</p>
                 </form>
             </div>
         </div>

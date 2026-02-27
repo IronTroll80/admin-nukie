@@ -38,3 +38,20 @@ body {
 button{
   cursor: pointer;
 }
+
+input:focus{
+  outline: none;
+}
+
+
+.seeDetails{
+    text-decoration: underline;
+    color: #003883;
+    white-space: nowrap;
+}
+
+.footingButton{
+    padding: .3rem .8rem;
+    border: 1px solid #D4D5D8;
+    color: #003883;
+}
